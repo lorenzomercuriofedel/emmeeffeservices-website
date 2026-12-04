@@ -11,7 +11,12 @@ export default async function CompanyPage() {
 <Navbar />
 <main id="contenuto">
 <section className="hero wrap" id="inizio">
-  <div className="hero-copy"><h1>{t('headline')}</h1><p className="intro">{t('intro')}</p><div className="hero-actions"><a className="button" href="#ambiti">{t('explore')} </a></div></div>
+  <div className="hero-copy">
+    <p className="eyebrow">{t('tagline')}</p>
+    <h1>{t('headline')}</h1>
+    <p className="intro">{t('intro')}</p>
+    <div className="hero-actions"><a className="button" href="#ambiti">{t('explore')}</a></div>
+  </div>
   <div className="terrain"><img src="/company/territorio.svg?v=20260915-palette" alt={t('terrainAlt')} width="600" height="650" /><div className="map-label"><span className="cross" aria-hidden="true">＋</span><span>{t('starting')}<br /><strong>{t('plateau')}</strong></span></div></div>
 </section>
  
