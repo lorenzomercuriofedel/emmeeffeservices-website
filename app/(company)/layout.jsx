@@ -18,7 +18,7 @@ const companyMetadata = {
   alternates: { canonical: '/' },
   openGraph: {
     title: SITE_TITLE,
-    description: 'Competenze informatiche e conoscenza del territorio. Analisi dati e analisi fondiarie dal cuore del Trentino.',
+    description: 'Conoscenza del territorio e competenze immobiliari ed informatiche. Analisi dati e analisi fondiarie dal cuore del Trentino.',
     siteName: 'Emme-Effe Services',
     type: 'website', locale: 'it_IT', url: '/',
   },
