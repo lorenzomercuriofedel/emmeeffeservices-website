@@ -6,7 +6,6 @@ import { NextIntlClientProvider } from 'next-intl';
 
 const companyMetadata = {
   metadataBase: new URL('https://emmeeffeservices.it'),
-  title: SITE_TITLE,
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
@@ -14,11 +13,8 @@ const companyMetadata = {
     ],
     apple: { url: '/apple-icon.png', sizes: '180x180' },
   },
-  description: 'Analisi di dati meteo-climatici, ambientali, catastali e storici. Analisi fondiarie, mappe e report.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: SITE_TITLE,
-    description: 'Competenze informatiche e conoscenza del territorio. Analisi dati e analisi fondiarie dal cuore del Trentino.',
     siteName: 'Emme-Effe Services',
     type: 'website', locale: 'it_IT', url: '/',
   },
@@ -30,8 +26,9 @@ export async function generateMetadata() {
   const locale = await getLocale();
   const t = await getTranslations('company');
   const languages = { it: '/', en: '/?lang=en', de: '/?lang=de', 'x-default': '/' };
-  return { ...companyMetadata, description: t('intro'), alternates: { canonical: languages[locale], languages },
-    openGraph: { ...companyMetadata.openGraph, description: t('intro'), locale: { it: 'it_IT', en: 'en_US', de: 'de_DE' }[locale], url: languages[locale] } };
+  const title = `${t('headline')} | ${SITE_TITLE}`;
+  return { ...companyMetadata, title, description: t('intro'), alternates: { canonical: languages[locale], languages },
+    openGraph: { ...companyMetadata.openGraph, title, description: t('intro'), locale: { it: 'it_IT', en: 'en_US', de: 'de_DE' }[locale], url: languages[locale] } };
 }
 
 export default async function CompanyLayout({ children }) {
