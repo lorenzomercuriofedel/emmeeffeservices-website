@@ -14,11 +14,9 @@ const companyMetadata = {
     ],
     apple: { url: '/apple-icon.png', sizes: '180x180' },
   },
-  description: 'Analisi di dati meteo-climatici, ambientali, catastali e storici. Analisi fondiarie, mappe e report.',
   alternates: { canonical: '/' },
   openGraph: {
     title: SITE_TITLE,
-    description: 'Conoscenza del territorio e competenze immobiliari ed informatiche. Analisi dati e analisi fondiarie dal cuore del Trentino.',
     siteName: 'Emme-Effe Services',
     type: 'website', locale: 'it_IT', url: '/',
   },
@@ -30,8 +28,9 @@ export async function generateMetadata() {
   const locale = await getLocale();
   const t = await getTranslations('company');
   const languages = { it: '/', en: '/?lang=en', de: '/?lang=de', 'x-default': '/' };
-  return { ...companyMetadata, description: t('intro'), alternates: { canonical: languages[locale], languages },
-    openGraph: { ...companyMetadata.openGraph, description: t('intro'), locale: { it: 'it_IT', en: 'en_US', de: 'de_DE' }[locale], url: languages[locale] } };
+  const description = t('intro');
+  return { ...companyMetadata, description, alternates: { canonical: languages[locale], languages },
+    openGraph: { ...companyMetadata.openGraph, description, locale: { it: 'it_IT', en: 'en_US', de: 'de_DE' }[locale], url: languages[locale] } };
 }
 
 export default async function CompanyLayout({ children }) {
